@@ -1,0 +1,38 @@
+COMANDOS PROYECTO HP19012
+
+Con Docker:
+docker-compose up -d --build
+docker-compose exec app composer install
+docker-compose exec app php artisan migrate
+docker-compose exec app php artisan db:seed
+
+Crear migraciones para las tablas
+php artisan make:migration create_departamentos_table
+php artisan make:migration create_tipo_cliente_table
+php artisan make:migration create_clientes_table
+
+Crear modelos con factories
+php artisan make:model Departamento -f
+php artisan make:model TipoCliente -f
+php artisan make:model Cliente -f
+
+Crear controladores resource
+php artisan make:controller DepartamentoController --resource
+php artisan make:controller ClienteController --resource
+
+
+Ejecutar migraciones
+php artisan migrate
+
+
+Ejecutar seeders
+php artisan db:seed
+
+
+Acceso:
+http://localhost:8080
+
+Base de datos: db_examen_hp19012
+Usuario: root
+Password: rootpass
+
